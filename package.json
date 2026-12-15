@@ -1,0 +1,11 @@
+{
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.180.0"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs --offline",
+    "test": "node controls.test.mjs"
+  }
+}

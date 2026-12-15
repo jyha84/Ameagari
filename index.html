@@ -1,0 +1,47 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8"><title>雨あがり · 비 갠 골목</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#151522">
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none}
+body{margin:0;background:#151522;color:#fff9ef;font:14px "Pretendard","Noto Sans CJK KR",sans-serif;overflow:hidden;touch-action:none}
+canvas{position:absolute;width:100%;height:100%;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+#loader{position:fixed;inset:0;display:grid;place-content:center;text-align:center;z-index:4;background:radial-gradient(ellipse at center bottom,#663c48,#202137 55%,#101326)}
+#loader span{font:36px "Noto Serif CJK JP",serif;letter-spacing:.32em;margin:18px}#loader small{opacity:.8}
+header,footer{position:fixed;left:3.2vw;right:3.2vw;display:flex;justify-content:space-between;align-items:center;pointer-events:none;transition:.4s;gap:12px}
+header{top:max(24px,env(safe-area-inset-top));align-items:start}
+footer{bottom:max(24px,env(safe-area-inset-bottom))}
+.title{display:flex;align-items:center;gap:15px;text-shadow:0 1px 6px #060718}
+.title b{font:500 24px "Noto Serif CJK JP",serif;letter-spacing:.15em}.title small{font:11px Arial;letter-spacing:.24em}
+nav,#guide{background:#1013218c;border:1px solid #ffffff35;box-shadow:0 1px 8px #1112;backdrop-filter:blur(12px);border-radius:26px;pointer-events:auto;display:flex;align-items:center;padding:4px}
+button{background:none;border:0;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 11px;min-width:36px;height:36px;border-radius:24px;font:inherit;font-size:13px;white-space:nowrap}
+button:hover{background:#fff2}button.active{background:#f5e9d6;color:#231b1c}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#guide{transition:.5s;pointer-events:none;padding:10px 18px;font-size:12px;letter-spacing:.03em;gap:14px}
+.go #guide,.go .title{opacity:0}.hidden nav,.hidden #guide,.hidden .title{opacity:0;pointer-events:none}.hidden #menu{opacity:0;pointer-events:auto}.hidden #menu:hover{opacity:.55}.hidden #menu button:not(#hide){display:none}
+#stick{display:none;position:absolute;border-radius:100%;border:1px solid #fffc;background:#18182655;transform:translate(-50%,-50%);width:98px;height:98px;pointer-events:none}
+#stick i{position:absolute;left:29px;top:29px;width:38px;height:38px;background:#fff8ed99;border-radius:100%}
+#touch{display:none}
+@media(pointer:coarse),(max-width:760px){#desktop{display:none}#touch{display:block}.title small{display:none}footer{flex-flow:column-reverse;align-items:flex-start}#guide{font-size:11px}.title b{font-size:20px}button{font-size:12px;padding:0 9px}#bob{display:none}}
+
+.album{position:fixed;inset:0;background:#10121d}
+.album img,.album video{width:100%;height:100%;object-fit:cover}
+.album video{position:absolute;inset:0}.album .title{position:absolute;top:4%;left:4%}
+.album section{position:absolute;bottom:0;left:0;right:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:9vh 14px 2.5vh;background:linear-gradient(transparent,#090b15ee)}
+.album p{font-size:13px;line-height:1.65;margin:13px 0 0;color:#f1ebe6}
+.album span{width:140px}
+.album button{font-size:21px;padding:0 16px}
+#audio.active .off,#audio:not(.active) .on{display:none}
+.album #audio{position:absolute;top:4%;right:4%;background:#101321b0;color:white;border:1px solid #fff5}
+.album #audio.active{background:#f5e9d6;color:#221d24}
+@media(max-width:355px){header{gap:2px}.title b{font-size:16px}}
+</style></head>
+<body><canvas id="view" aria-label="비가 갠 일본 골목의 1인칭 보행 장면"></canvas>
+<div id="stick"><i></i></div>
+<header><div class="title"><b lang="ja">雨あがり</b><small>AFTER THE RAIN</small></div>
+<nav id="menu"><button id="audio" aria-label="소리 켜기" aria-pressed="false" title="소리 켜기 (M)"><svg viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z"/><path class="off" d="M16 10L21 15M16 15L21 10"/><path class="on" d="M16 9Q19 12 16 15M19 6Q25 12 19 18"/></svg></button><button id="quality" title="렌더링 해상도">표준</button><button id="full" title="전체 화면 F" aria-label="전체 화면"><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button><button id="hide" title="화면 표시 H" aria-label="메뉴 숨기기 또는 표시"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.4"/></svg></button></nav></header>
+<footer><nav><button id="walk"><svg viewBox="0 0 24 24"><path d="M8 5L19 12L8 19Z"/></svg>자동 산책</button><button id="bob" class="active" title="보행 흔들림 B">바디캠</button><button id="rain" title="처마 아래 시점 6"><svg viewBox="0 0 24 24"><path d="M12 2Q6 10 6 13a6 6 0 0 0 12 0Q18 10 12 2Z M9 13Q9 15 11 16 M6 21Q12 23 18 21"/></svg>처마 아래</button><button id="home" title="처음 위치 R" aria-label="처음 위치"><svg viewBox="0 0 24 24"><path d="M4 11A8 8 0 1 1 6 18M4 5V11H10"/></svg></button></nav>
+<div id="guide"><span id="desktop">WASD 이동　·　드래그 시선　·　1–6 시점　·　M 소리　·　H 화면 숨김</span><span id="touch">왼쪽 드래그로 이동　·　오른쪽으로 둘러보기</span></div></footer>
+<div id="loader"><span>雨あがり</span><small id="step">저녁 골목을 불러오고 있습니다</small></div>
+<script src="walk.js"></script></body></html>
