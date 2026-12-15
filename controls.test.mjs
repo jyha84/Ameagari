@@ -53,3 +53,22 @@ import {impact} from './sound.js'
  assert.equal(impact(cam,drop,t+.004,dt),undefined)
  console.log('Spatial audio timing, direction and attenuation passed.')
 }
+
+// The Euljiro walk shares input bindings, but the tables narrow its path.
+import {controls as seoulControls} from './euljiro/camera.js'
+import {center as alleyCenter} from './euljiro/world.js'
+for(const fps of [8,30,60,120]){
+ const camera=new T.PerspectiveCamera()
+ const move=seoulControls(camera,{})
+ targets.walk.onclick()
+ for(let i=0;i<fps*45;i++){
+   move(1/fps,i/fps)
+   const {x,z}=camera.position
+   assert.ok(Math.abs(x-alleyCenter(-z))<1.18)
+ }
+ assert.ok(-camera.position.z>=50)
+ targets.rain.onclick()
+ move(1/fps,46)
+ assert.ok(Math.abs(camera.position.z+2.28)<.01)
+}
+console.log('Euljiro walk and street dining viewpoint passed.')

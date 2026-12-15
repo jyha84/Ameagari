@@ -14,3 +14,10 @@ if(process.argv.includes('--offline')){
  const out=fs.readFileSync('index.html','utf8').replace(/<script src="walk\.js(?:\?[^"]*)?"><\/script>/,()=>'<script>window.inline='+JSON.stringify(images)+';'+script+'</script>')
  fs.writeFileSync('Ameagari.html',out+'<!--'+fs.readFileSync('vendor/LICENSE','utf8')+'-->')
 }
+
+// The Seoul walk reuses the main site's asphalt, sky and audio.
+fs.mkdirSync('dist/euljiro',{recursive:true})
+await build({entryPoints:['euljiro/main.js'],bundle:true,format:'iife',minify:true,outfile:'euljiro/walk.js'})
+for(const file of ['walk.js','index.html','preview.jpg']){
+ if(fs.existsSync('euljiro/'+file))fs.copyFileSync('euljiro/'+file,'dist/euljiro/'+file)
+}
