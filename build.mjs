@@ -11,6 +11,6 @@ if(process.argv.includes('--offline')){
  for(const name of ['rain','lane'])images['assets/'+name+'.mp3']='data:audio/mpeg;base64,'+fs.readFileSync('assets/'+name+'.mp3').toString('base64')
  images['assets/ripples.mp4']='data:video/mp4;base64,'+fs.readFileSync('assets/ripples.mp4').toString('base64')
  const script=fs.readFileSync('dist/walk.js','utf8').replaceAll('</script','<\\/script')
- const out=fs.readFileSync('index.html','utf8').replace('<script src="walk.js"></script>',()=>'<script>window.inline='+JSON.stringify(images)+';'+script+'</script>')
+ const out=fs.readFileSync('index.html','utf8').replace(/<script src="walk\.js(?:\?[^"]*)?"><\/script>/,()=>'<script>window.inline='+JSON.stringify(images)+';'+script+'</script>')
  fs.writeFileSync('Ameagari.html',out+'<!--'+fs.readFileSync('vendor/LICENSE','utf8')+'-->')
 }

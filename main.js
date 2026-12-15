@@ -39,9 +39,10 @@ async function init(){
  scene.add(pavement)
  addHalos(scene,lights)
  const update=controls(cam,canvas),composite=film(renderer,hdr,res,water.texture,mirror.texture)
- let grade=matchMedia('(pointer:coarse)').matches?0:1,dirty=true
- if(grade===0)$('quality').textContent='저전력'
+ const qualityLabels=['저전력','표준','고화질']
+ let grade=2,dirty=true
  function resize(){
+   $('quality').textContent=qualityLabels[grade]
    const w=innerWidth,h=innerHeight,p=Math.min(Math.max(grade===2?1.5:1,devicePixelRatio),Math.sqrt([390000,1320000,3200000][grade]/(w*h)))
    renderer.setSize(Math.round(w*p),Math.round(h*p),false)
    renderer.getDrawingBufferSize(res)
@@ -52,7 +53,7 @@ async function init(){
    dirty=true
  }
  resize();window.onresize=resize
- $('quality').onclick=()=>{grade=(grade+1)%3;$('quality').textContent=['저전력','표준','고화질'][grade];resize()}
+ $('quality').onclick=()=>{grade=(grade+1)%qualityLabels.length;resize()}
  const dir=vec(),up=vec()
  let previous=performance.now(),sample=-1,rendered=-1,elapsed=0,prev=new T.Matrix4()
  function draw(ms){
