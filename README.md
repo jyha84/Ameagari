@@ -1,6 +1,16 @@
 # 雨あがり · 비 갠 골목
 
-[일본 주택가 산책](https://jyha84.github.io/Ameagari/) · [서울 을지로 야장 산책](https://jyha84.github.io/Ameagari/euljiro/)
+[일본 주택가 산책](https://jyha84.github.io/Ameagari/) · [서울 을지로 야장 산책](https://jyha84.github.io/Ameagari/euljiro/) · [후지산 아래 편의점](https://jyha84.github.io/Ameagari/fuji-mart/)
+
+## 후지산 아래 편의점 · FUJI MART
+
+[![비가 그친 후지산 자락의 편의점](fuji-mart/preview.jpg)](https://jyha84.github.io/Ameagari/fuji-mart/)
+
+비가 그친 저녁, 눈 덮인 후지산이 보이는 편의점 앞을 걸어 보세요. 경차와 세단의 운전석에서도 주변을 둘러볼 수 있습니다.
+
+- WASD로 이동하고 드래그로 시선을 돌립니다. C로 차량 시점을 바꾸고 Esc로 돌아옵니다. 모바일에서는 차량 버튼을 누르세요.
+- PC와 모바일 모두 최고 화질로 시작합니다. 화면의 물음표 메뉴에서 화질을 조절할 수 있습니다.
+- WebGL 2를 사용할 수 없는 브라우저에는 사진 10장이 표시됩니다. 로컬에서 실행할 때는 `fuji-mart/` 폴더 전체를 사용하세요.
 
 ## 을지로 · 비 갠 밤의 야장
 

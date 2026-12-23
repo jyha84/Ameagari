@@ -21,3 +21,6 @@ await build({entryPoints:['euljiro/main.js'],bundle:true,format:'iife',minify:tr
 for(const file of ['walk.js','index.html','preview.jpg']){
  if(fs.existsSync('euljiro/'+file))fs.copyFileSync('euljiro/'+file,'dist/euljiro/'+file)
 }
+
+// Fuji Mart ships with the renderer inline and separate fallback photos.
+fs.cpSync('fuji-mart','dist/fuji-mart',{recursive:true})
