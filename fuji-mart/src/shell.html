@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <title>雨上がり · FUJI MART</title>
+    <meta name="description" content="비가 갠 황혼, 후지산 아래 편의점과 젖은 주차장을 직접 걸어보세요. 경차와 세단 운전석에서도 풍경을 볼 수 있습니다." />
+    <meta name="theme-color" content="#111425" />
+    <meta property="og:title" content="FUJI MART · 비 갠 후지산 아래" />
+    <meta property="og:description" content="노을에 물든 후지산과 편의점 불빛이 비치는 주차장. 날씨와 시간을 바꾸며 즐기는 3D 산책입니다." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://jyha84.github.io/Ameagari/fuji-mart/" />
+    <meta property="og:image" content="https://jyha84.github.io/Ameagari/fuji-mart/preview.jpg" />
+    <meta property="og:image:width" content="1438" />
+    <meta property="og:image:height" content="810" />
+    <meta property="og:image:alt" content="눈 덮인 후지산과 젖은 아스팔트에 비친 FUJI MART" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      * {
+        box-sizing: border-box;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      body {
+        margin: 0;
+        background: #111a29;
+        color: white;
+        font:
+          14px system-ui,
+          sans-serif;
+        overflow: hidden;
+        touch-action: none;
+      }
+      canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        cursor: grab;
+      }
+      canvas:active {
+        cursor: grabbing;
+      }
+      #cover {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        align-content: center;
+        justify-items: center;
+        gap: 14px;
+        background: radial-gradient(ellipse at 52% 90%, #bc756d 0%, #544c70 33%, #1a2741 75%);
+        z-index: 5;
+        transition: opacity 0.6s;
+      }
+      #cover strong {
+        font: 500 28px Georgia;
+        letter-spacing: 0.18em;
+      }
+      #cover span {
+        font-size: 13px;
+        letter-spacing: 0.03em;
+        color: #ffffffcc;
+      }
+      #cover:after {
+        content: '';
+        height: 1px;
+        width: 108px;
+        background: #fffc;
+        animation: p 1.3s infinite ease-in-out alternate;
+      }
+      @keyframes p {
+        from {
+          transform: scaleX(0.1);
+          opacity: 0.5;
+        }
+        to {
+          transform: scaleX(1);
+        }
+      }
+      nav,
+      #help,
+      #tip,
+      #pad {
+        position: fixed;
+        display: flex;
+        align-items: center;
+        transition: opacity 0.32s;
+      }
+      nav {
+        right: max(18px, env(safe-area-inset-right));
+        bottom: max(18px, env(safe-area-inset-bottom));
+        gap: 6px;
+      }
+      button,
+      #tip,
+      #help {
+        border: 1px solid #ffffff38;
+        color: #fff;
+        background: #0c172a91;
+        backdrop-filter: blur(13px);
+        -webkit-backdrop-filter: blur(13px);
+        box-shadow: 0 2px 10px #0002;
+      }
+      button {
+        display: grid;
+        place-items: center;
+        width: 39px;
+        height: 39px;
+        border-radius: 50%;
+        cursor: pointer;
+      }
+      button:hover,
+      button:focus-visible {
+        background: #214461c9;
+      }
+      svg {
+        width: 19px;
+        height: 19px;
+        stroke: currentColor;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        fill: none;
+      }
+      #tip {
+        bottom: 18px;
+        left: max(8px, env(safe-area-inset-left));
+        border-radius: 26px;
+        padding: 10px 17px;
+        gap: 14px;
+        font-size: 13px;
+        pointer-events: none;
+      }
+      #tip b {
+        font: 600 12px monospace;
+        letter-spacing: 0.1em;
+      }
+      #help {
+        right: 18px;
+        bottom: 70px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 13px;
+        padding: 20px 20px 16px;
+        border-radius: 18px;
+        width: 265px;
+      }
+      #help strong {
+        font-size: 15px;
+      }
+      #help div {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+      }
+      #help span {
+        color: #d2e7ff;
+      }
+      #help button {
+        width: 100%;
+        border-radius: 10px;
+        font: inherit;
+        height: 35px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      #pad {
+        display: none;
+        left: max(23px, env(safe-area-inset-left));
+        bottom: max(24px, env(safe-area-inset-bottom));
+        width: 99px;
+        height: 99px;
+        border: 1px solid #ffffff6b;
+        background: #0e172c50;
+        border-radius: 50%;
+        justify-content: center;
+        touch-action: none;
+      }
+      #nub {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #ffffff55;
+        border: 1px solid #ffffffa3;
+      }
+      @media (pointer: coarse) {
+        #pad {
+          display: flex;
+        }
+        #tip {
+          left: 50%;
+          transform: translateX(-50%);
+          white-space: nowrap;
+          bottom: 145px;
+        }
+      }
+      @media (max-width: 730px) {
+        #tip {
+          bottom: 138px;
+          max-width: 95vw;
+          justify-content: center;
+          white-space: normal !important;
+          font-size: 12px;
+          white-space: nowrap;
+        }
+        nav {
+          gap: 4px;
+          right: 12px;
+        }
+        button {
+          width: 36px;
+          height: 36px;
+        }
+      }
+      #carLabel {
+        position: fixed;
+        top: max(15px, env(safe-area-inset-top));
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 5px 6px 5px 18px;
+        border: 1px solid #ffffff34;
+        border-radius: 32px;
+        backdrop-filter: blur(12px);
+        background: #071626a8;
+        white-space: nowrap;
+        font-size: 13px;
+      }
+      #out {
+        width: auto;
+        padding: 0 13px;
+        height: 30px;
+        font: inherit;
+        border-radius: 28px;
+      }
+      #car[aria-pressed='true'] {
+        background: #136abcc9;
+      }
+      @media (max-width: 360px) {
+        nav {
+          gap: 3px;
+          right: 8px;
+        }
+        button {
+          width: 32px;
+          height: 32px;
+        }
+        #pad {
+          left: 12px;
+          width: 87px;
+          height: 87px;
+        }
+      }
+      @media (max-height: 440px) {
+        #help {
+          bottom: 58px;
+          gap: 7px;
+          padding: 12px;
+          max-height: calc(100dvh - 66px);
+          overflow: auto;
+        }
+      }
+      #weather {
+        position:fixed; left:max(16px,env(safe-area-inset-left)); top:max(16px,env(safe-area-inset-top));
+        color:#f4f7ff; font-size:13px; font-variant-numeric:tabular-nums;
+      }
+      #weather button {font:inherit;display:flex;align-items:center;justify-content:center;width:auto;height:auto;border-radius:10px;background:none;backdrop-filter:none;border:1px solid transparent;padding:0}
+      #weather #conditions,#weatherPanel {
+        background:linear-gradient(120deg,#0c172bd9,#131b2ad9);
+        backdrop-filter:blur(22px); border:1px solid #fbfdff45; box-shadow:0 3px 20px #02081331;
+      }
+      #weather #conditions{padding:0 13px;height:40px;border-radius:22px;gap:10px}
+      #conditionLabel {display:flex;gap:9px;align-items:center}
+      #conditionLabel b{border-left:1px solid #fff4;padding-left:10px;font-weight:600;letter-spacing:.4px}
+      #conditionLabel svg {color:#ffdbaf}
+      #conditions[aria-expanded=true] > svg{transform:rotate(180deg)}
+      #weatherPanel{width:min(296px,calc(100vw - 32px));margin-top:9px;padding:12px 16px 14px;border-radius:18px;
+        max-height:calc(100dvh - 92px - env(safe-area-inset-top));overflow-y:auto;overscroll-behavior:contain}
+      #weatherPanel header,#weatherPanel footer,.timeRow,#hours{display:flex;align-items:center;justify-content:space-between}
+      #weatherPanel header{font-size:15px;font-weight:650;margin-bottom:12px}
+      #weather #closeWeather {height:30px;width:30px;color:#e7efff}
+      .timeRow{color:#c6cfdf}
+      #current{font-size:19px;font-weight:550;color:white;letter-spacing:.5px}
+      .dial{position:relative;height:32px;display:flex;align-items:center;margin:3px 10px 1px}
+      .dial:before{content:'';position:absolute;width:100%;height:7px;border-radius:6px;background:linear-gradient(90deg,#384268,#5b6dad 18%,#ffac89 25%,#9ccff0 36%,#87c3ff 52%,#9acff5 64%,#ffad84 75%,#59589b 82%,#303953)}
+      #skyMarker{display:block;position:absolute;transform:translateX(-50%);width:16px;height:16px;border-radius:50%;border:3px solid #fff;background:#10182775;box-shadow:0 1px 5px #0006}
+      #hour{position:absolute;left:-10px;width:calc(100% + 20px);height:33px;margin:0;appearance:none;cursor:pointer;background:transparent;touch-action:none}
+      #hour::-webkit-slider-thumb{appearance:none;width:20px;height:32px;background:transparent}
+      #hour::-moz-range-thumb{width:20px;height:32px;background:transparent;border:none}
+      #hours{gap:5px}
+      #hours button{flex:1;padding:7px 0;font-size:12px;border-radius:8px;background:#ffffff0d}
+      #skies{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 11px}
+      #skies button{flex-direction:column;height:61px;gap:5px;background:#ffffff0c;font-size:12px}
+      #skies svg{width:21px;height:21px}
+      #weather button:hover{background:#ffffff1c}
+      #weatherPanel button[aria-pressed=true]{color:#ffe2bf;background:#ffbd801a;border-color:#ffcc9577}
+      #weatherPanel footer{border-top:1px solid #fff2;padding-top:10px;color:#bdcede;font-size:12px}
+      #weather #restoreWeather{padding:6px 0;color:#f9faff;gap:5px}
+      #weather :focus-visible{outline:2px solid #a5d9ff;outline-offset:2px}
+      #weatherPanel .sub{color:#c6cfdf;margin-top:16px;display:block}
+      #weather{z-index:2}
+      @media(max-width:690px){
+        #carLabel{top:67px}
+        #weather:has(#weatherPanel:not([hidden])){z-index:3}
+      }
+    </style>
+  </head>
+  <body>
+    <div id="cover"><strong>雨上がり</strong><span id="load">후지산 자락에 불을 켜는 중</span></div>
+    <canvas id="world" aria-label="비가 그친 뒤의 후지산과 편의점"></canvas>
+    <div id="tip"><b>W A S D</b> 이동　·　드래그로 시선 이동　·　C 차량 보기</div>
+    <div id="pad"><div id="nub"></div></div>
+    <div id="carLabel" hidden><span id="caption"></span><button id="out">돌아가기</button></div>
+    <aside id="weather" hidden>
+      <button id="conditions" aria-label="날씨와 시간 설정" aria-controls="weatherPanel" aria-expanded="false" title="날씨와 시간 (T)">
+        <span id="conditionLabel"></span>
+        <svg viewBox="0 0 24 24" style="width:14px;height:14px"><path d="m5 9 7 7 7-7"/></svg>
+      </button>
+      <section id="weatherPanel" aria-label="날씨와 시간" hidden>
+        <header>날씨와 시간<button id="closeWeather" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></header>
+        <div class="timeRow"><label for="hour">시각</label><output for="hour" id="current">18:00</output></div>
+        <div class="dial"><i id="skyMarker"></i><input id="hour" type="range" min="0" max="1430" step="10" value="1080"></div>
+        <div id="hours">
+          <button data-hour="360">일출</button><button data-hour="720">한낮</button><button data-hour="1080">일몰</button><button data-hour="1320">밤</button>
+        </div>
+        <span class="sub">날씨</span><div id="skies"></div>
+        <footer>후지산 · 일본<button id="restoreWeather"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>기본값 복원</button></footer>
+      </section>
+    </aside>
+    <nav>
+      <button id="car" title="차량 둘러보기 (C)" aria-label="차량 둘러보기">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 11l2.7-6h12.6l2.7 6m-18 0h18l1 2v5H2v-5l1-2ZM5 14h2m10 0h2M4 18v2m16-2v2" />
+        </svg>
+      </button>
+      <button id="place" title="다음 시점 (V)" aria-label="다음 시점">
+        <svg viewBox="0 0 24 24">
+          <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1116 0Z" />
+          <circle cx="12" cy="10" r="2.8" />
+        </svg>
+      </button>
+      <button id="photo" title="사진 저장 (P)" aria-label="사진 저장">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 6h4l2-3h6l2 3h4q1 0 1 2v10q0 2-2 2H4q-2 0-2-2V8q0-2 1-2Z" />
+          <circle cx="12" cy="13" r="4" />
+        </svg>
+      </button>
+      <button id="screen" title="전체 화면 (F)" aria-label="전체 화면">
+        <svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5" /></svg>
+      </button>
+      <button id="info" title="조작과 화질 설정" aria-label="조작과 화질 설정">
+        <svg viewBox="0 0 24 24">
+          <path d="M8 8a4 4 0 1 1 6.5 3c-1.5 1-2.5 1.5-2.5 4m0 4v.3" stroke-width="2.2" />
+        </svg>
+      </button>
+    </nav>
+    <section id="help" hidden>
+      <strong>후지산 아래 편의점</strong>
+      <div>날씨와 시간<span>T</span></div>
+      <div>걷기 · 빠르게 걷기<span>WASD · Shift</span></div>
+      <div>시선 이동<span>드래그 · 방향키</span></div>
+      <div>차량 외관 · 운전석 / 복귀<span>C / Esc</span></div>
+      <div>시점 전환 · 원위치<span>V · R</span></div>
+      <div>화면 표시 숨기기<span>H</span></div>
+      <div>사진 저장 · 전체 화면<span>P · F</span></div>
+      <button id="quality">화질　최고</button><button id="reset">첫 위치로 돌아가기</button>
+    </section>
+    <script>
+      window.onerror = (msg) => {
+        document.getElementById('load').textContent = '장면을 여는 중 오류가 발생했습니다. ' + msg;
+      };
+    </script>
+    <!--SCRIPT-->
+  </body>
+</html>

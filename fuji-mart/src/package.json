@@ -1,0 +1,16 @@
+{
+  "name": "fuji-after-rain",
+  "version": "3.0.0",
+  "private": true,
+  "description": "FUJI MART — a Three.js twilight walk after the rain",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

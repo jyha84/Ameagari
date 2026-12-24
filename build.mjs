@@ -23,4 +23,7 @@ for(const file of ['walk.js','index.html','preview.jpg']){
 }
 
 // Fuji Mart ships with the renderer inline and separate fallback photos.
-fs.cpSync('fuji-mart','dist/fuji-mart',{recursive:true})
+fs.mkdirSync('dist/fuji-mart',{recursive:true})
+for(const name of ['index.html','preview.jpg','views']){
+  fs.cpSync('fuji-mart/'+name,'dist/fuji-mart/'+name,{recursive:true})
+}
